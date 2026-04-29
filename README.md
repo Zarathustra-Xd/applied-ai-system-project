@@ -25,20 +25,7 @@ The system is composed of three main components:
 - `reliability/`: Validation and evaluation tools that check profile quality and verify expected recommendation behavior.
 
 ### System Diagram
-
-```mermaid
-flowchart LR
-    User[User / Human] --> UI[Streamlit UI / CLI]
-    UI --> Profile[UserProfile builder]
-    Songs[Song catalog (data/songs.csv)] --> Engine[Recommender engine]
-    Profile --> Engine
-    Engine --> Ranked[Ranked recommendations]
-    Ranked --> Output[Streamlit table / CLI output]
-    Ranked --> Guardrails[Guardrails & validation]
-    Guardrails --> Output
-    Evaluator[Evaluation harness] --> Engine
-    Human --> Evaluator
-```
+![System diagram](assets/systemDiagram.png)
 
 ---
 
