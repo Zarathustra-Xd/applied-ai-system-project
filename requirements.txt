@@ -1,8 +1,8 @@
-pandas
-pytest
 streamlit
-tabulate
-openai
-anthropic
+google-generativeai
 langchain
+langchain-google-genai
 faiss-cpu
+pandas
+python-dotenv
+pytest
