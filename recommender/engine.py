@@ -230,10 +230,19 @@ def generate_top_picks_justification(
     if not ranked_songs:
         return "No recommendations were available to generate a justification."
 
-    model = _ensure_gemini_model()
     prompt = _create_justification_prompt(profile, ranked_songs, max_entries=top_k)
-    response = model.generate_content(prompt)
-    return response.text.strip() if getattr(response, "text", None) else "No justification returned."
+    try:
+        model = _ensure_gemini_model()
+        response = model.generate_content(prompt)
+        return response.text.strip() if getattr(response, "text", None) else "No justification returned."
+    except Exception as error:
+        fallback = (
+            "Gemini justification is unavailable. "
+            "The ranked recommendations are still shown, but the short natural language justification could not be generated."
+        )
+        if "GEMINI_API_KEY" in str(error) or "api_key" in str(error).lower():
+            fallback += " Set GEMINI_API_KEY in your environment or .env file to enable Gemini justification."
+        return f"{fallback} ({error})"
 
 
 def recommend_with_justification(
