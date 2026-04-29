@@ -3,13 +3,13 @@ from __future__ import annotations
 import os
 
 from dotenv import load_dotenv
-import google.generativeai as genai
+from google import genai
 
-DEFAULT_MODEL_NAME = "gemini-1.5-flash"
+DEFAULT_MODEL_NAME = "gemini-2.0-flash"
 
 
 def get_gemini_client(api_key: str | None = None):
-    """Return a configured google-generativeai client using GEMINI_API_KEY from .env."""
+    """Return a configured google-genai client using GEMINI_API_KEY from .env."""
     load_dotenv()
 
     api_key = api_key or os.getenv("GEMINI_API_KEY")
@@ -19,15 +19,7 @@ def get_gemini_client(api_key: str | None = None):
         )
 
     try:
-        genai.configure(api_key=api_key)
-    except Exception as error:
-        raise RuntimeError(
-            "Failed to configure the google-generativeai client. "
-            "Verify that GEMINI_API_KEY is correct and that google-generativeai is installed."
-        ) from error
-
-    try:
-        return genai.get_default_generative_client()
+        return genai.Client(api_key=api_key)
     except Exception as error:
         raise RuntimeError(
             "Unable to initialize the configured Gemini client. "

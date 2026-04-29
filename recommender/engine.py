@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import google.generativeai as genai
+from google import genai
 
 from recommender.gemini_client import DEFAULT_MODEL_NAME, get_gemini_client
 
@@ -217,9 +217,9 @@ def _create_justification_prompt(profile: UserProfile, top_recommendations: List
     return "\n".join(summary_lines)
 
 
-def _ensure_gemini_model() -> genai.GenerativeModel:
+def _ensure_gemini_client():
     get_gemini_client()
-    return genai.GenerativeModel(DEFAULT_MODEL_NAME)
+    return genai.Client()
 
 
 def generate_top_picks_justification(
@@ -232,8 +232,11 @@ def generate_top_picks_justification(
 
     prompt = _create_justification_prompt(profile, ranked_songs, max_entries=top_k)
     try:
-        model = _ensure_gemini_model()
-        response = model.generate_content(prompt)
+        client = _ensure_gemini_client()
+        response = client.models.generate_content(
+            model=DEFAULT_MODEL_NAME,
+            contents=prompt,
+        )
         return response.text.strip() if getattr(response, "text", None) else "No justification returned."
     except Exception as error:
         fallback = (

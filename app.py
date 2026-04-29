@@ -7,14 +7,11 @@ from dotenv import load_dotenv
 
 from recommender.engine import (
     UserProfile,
-    RecommendationResult,
     load_song_catalog,
     rank_songs,
-    recommend_with_justification,
 )
 from reliability.guardrails import (
     check_top_genre_match,
-    sanitize_justification,
     validate_profile,
 )
 
@@ -102,7 +99,7 @@ def main():
     st.title("Music Recommendation Studio")
     st.markdown(
         "Use the form on the left to tell the system your preferred genre, mood, energy level, and era. "
-        "Then generate ranked song recommendations with Gemini’s explanation for the top 3 picks."
+        "Then generate ranked song recommendations based on the chosen profile."
     )
 
     api_key, env_path = load_environment()
@@ -136,38 +133,14 @@ def main():
             st.error("Cannot generate recommendations until profile validation issues are resolved.")
             return
 
-        try:
-            result = recommend_with_justification(profile, songs, top_n=TOP_N, justification_top_k=3)
-        except Exception as exc:
-            st.warning(
-                "Could not generate Gemini justification. Showing ranked results without generated explanation."
-            )
-            ranked_songs = rank_songs(profile, songs, top_n=TOP_N)
-            result = RecommendationResult(
-                ranked_songs=ranked_songs,
-                justification=f"Gemini justification unavailable: {exc}",
-            )
+        ranked_songs = rank_songs(profile, songs, top_n=TOP_N)
 
-        safe_justification = sanitize_justification(
-            result.justification,
-            profile,
-            result.ranked_songs,
-        )
-        if safe_justification != result.justification:
-            st.warning(
-                "The Gemini justification was malformed or off-topic, so a safe fallback explanation is shown."
-            )
-            result.justification = safe_justification
-
-        genre_warning = check_top_genre_match(profile, result.ranked_songs)
+        genre_warning = check_top_genre_match(profile, ranked_songs)
         if genre_warning:
             st.warning(genre_warning)
 
         st.subheader("Ranked recommendations")
-        st.dataframe(recommendation_table(result.ranked_songs), use_container_width=True)
-
-        st.subheader("Top 3 justification")
-        st.write(result.justification)
+        st.dataframe(recommendation_table(ranked_songs), use_container_width=True)
     else:
         st.info("Configure your profile and click the button to generate recommendations.")
 
