@@ -12,6 +12,11 @@ from recommender.engine import (
     rank_songs,
     recommend_with_justification,
 )
+from reliability.guardrails import (
+    check_top_genre_match,
+    sanitize_justification,
+    validate_profile,
+)
 
 SONG_CSV_PATH = "data/songs.csv"
 TOP_N = 10
@@ -116,9 +121,19 @@ def main():
     songs = load_catalog()
     profile = build_profile_form(songs)
 
+    validation_errors = validate_profile(
+        profile,
+        allowed_genres=sorted({song.genre for song in songs}),
+        allowed_moods=sorted({song.mood for song in songs}),
+    )
+    if validation_errors:
+        st.sidebar.error("Profile validation failed. Fix the issues below before generating recommendations.")
+        for error in validation_errors:
+            st.sidebar.write(f"- {error}")
+
     if st.sidebar.button("Generate ranked recommendations"):
-        if not profile.preferred_genres:
-            st.error("Please choose at least one genre before generating recommendations.")
+        if validation_errors:
+            st.error("Cannot generate recommendations until profile validation issues are resolved.")
             return
 
         try:
@@ -132,6 +147,21 @@ def main():
                 ranked_songs=ranked_songs,
                 justification=f"Gemini justification unavailable: {exc}",
             )
+
+        safe_justification = sanitize_justification(
+            result.justification,
+            profile,
+            result.ranked_songs,
+        )
+        if safe_justification != result.justification:
+            st.warning(
+                "The Gemini justification was malformed or off-topic, so a safe fallback explanation is shown."
+            )
+            result.justification = safe_justification
+
+        genre_warning = check_top_genre_match(profile, result.ranked_songs)
+        if genre_warning:
+            st.warning(genre_warning)
 
         st.subheader("Ranked recommendations")
         st.dataframe(recommendation_table(result.ranked_songs), use_container_width=True)
