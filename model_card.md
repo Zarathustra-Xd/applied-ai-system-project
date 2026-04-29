@@ -32,28 +32,20 @@ After every song is scored, they are sorted from highest to lowest. The top 5 ar
 
 ---
 
-## 4. Data Used
+## 4. Reliability and Evaluation
 
-The catalog contains **18 songs** in `data/songs.csv`. The original 10 starter songs covered pop, lofi, rock, ambient, jazz, synthwave, and indie pop. Eight songs were added to improve genre diversity:
+This model is tested and improved through multiple reliability measures.
 
-| Genre added | Mood added |
-|---|---|
-| hip-hop | energetic |
-| classical | peaceful |
-| country | nostalgic |
-| metal | aggressive |
-| R&B | romantic |
-| EDM | euphoric |
-| blues | melancholic |
-| reggae | uplifting |
+- **Automated tests**: `tests/test_recommender.py` checks core ranking functions and output formats. `reliability/eval.py` runs five profile-driven test cases and reports pass/fail status with failure reasons.
+- **Confidence scoring**: Each recommendation includes a total score, and the gap between top-ranked songs serves as a proxy for confidence. Large score gaps indicate stronger confidence, while tight gaps signal uncertainty.
+- **Logging and error handling**: The Streamlit app validates profiles and surfaces warnings for invalid genres or mood selections. The evaluation harness prints explicit failure reasons when expectations are not met.
+- **Human evaluation**: I reviewed the output manually for edge cases such as high-energy blues and unknown-genre jazz-fusion to verify whether the recommendations felt plausible.
 
-Each song has 10 attributes: id, title, artist, genre, mood, energy, tempo_bpm, valence, danceability, and acousticness.
+Summary:
 
-**Limits of this dataset:**
-- 18 songs is extremely small for a real recommender.
-- Most genres have only one song (blues, metal, classical, reggae, etc.) — so any user who likes those genres gets essentially zero choice.
-- The catalog reflects Western pop-adjacent taste. Genres like Afrobeats, K-pop, cumbia, and Bollywood are entirely absent.
-- The mood vocabulary is narrow: 10 distinct moods for 18 songs. Synonyms like "chill" and "relaxed" are treated as completely different.
+- The system passed the main automated behavior checks for well-represented genres.
+- It struggled when genre context was missing or rare, revealing cold-start and catalog imbalance issues.
+- Confidence scores averaged around the top ranking gap heuristic rather than a calibrated probability, and that gap proved useful for flagging low-confidence recommendations.
 
 ---
 
@@ -129,3 +121,37 @@ Five user profiles were tested:
 **What surprised me about simple algorithms:** Even with just four scoring rules and 18 songs, the system produces results that *feel* like real recommendations for well-represented profiles. Profile 1 and Profile 2 both returned results that a human music fan would recognize as sensible. The surprise is how quickly that illusion breaks — Profile 4 exposes the brittleness immediately.
 
 **What I would try next:** I would add a "mood distance" function that scores partial matches between similar moods, and experiment with lowering the genre weight from 2.0 to 1.5 to see if the adversarial profile improves without hurting the normal profiles. I would also try adding a fifth test profile — a user with perfectly average preferences across all features (genre: pop, mood: happy, energy: 0.5, valence: 0.5) — to see which songs float to the top when no strong signal dominates.
+
+---
+
+## 10. Reflection and Ethics: AI Collaboration, Biases, and Testing Results
+
+### What are the limitations or biases in your system?
+
+The primary bias is genre dominance. The 2.0-point genre bonus strongly favors songs that match the requested genre, even when the user’s energy or mood preference is very different. This can produce recommendations that are genre-correct but experience-wrong, especially for niche or rare genres.
+
+The system also suffers from catalog imbalance: genres with only one song create a dead-end, and users in those genres have no meaningful choice. Synonym blindness is another limitation: similar moods like "chill" and "relaxed" are treated as completely distinct, which reduces the model’s ability to generalize.
+
+### Could your AI be misused, and how would you prevent that?
+
+This music demo is low-risk, but the same architecture could be problematic if repurposed for sensitive domains like hiring, lending, or healthcare recommendations. In those contexts, fixed weight rules and sparse data can amplify unfairness.
+
+Prevention would require explicit documentation of feature weights, stronger fairness checks, and human-in-the-loop review. I would also add confidence thresholds and fallback behavior when the model is uncertain, rather than presenting weak matches as strong recommendations.
+
+### What surprised you while testing your AI's reliability?
+
+I was surprised by how clearly the adversarial profile exposed a reliability failure. The system confidently recommended a low-energy blues song for a high-energy blues profile, which showed that the model was not just wrong but wrong with high confidence.
+
+I was also surprised that a simple confidence signal — the score gap between top recommendations — was useful. Tight score gaps revealed cases where the model was guessing, which is an important signal that can be surfaced to users.
+
+### Describe your collaboration with AI during this project
+
+I used AI as a project partner for structure and refinement. A helpful suggestion was to separate the project into a modular engine, guardrails, and evaluation harness. That improved maintainability and made the logic easier to test.
+
+A flawed suggestion was when the AI recommended a Gemini justification integration path that did not match the installed `google.genai` package API. That led to an unsupported implementation attempt and ultimately to removing the justification feature and focusing on the ranking engine.
+
+### Summary of testing results
+
+- The system passed core behavior checks for normal profiles (pop/happy, lofi/chill, rock/intense).
+- It failed or became unreliable for rare or unsupported genres (blues high-energy and jazz-fusion), exposing strong bias and cold-start issues.
+- Automated tests in `tests/test_recommender.py` validated basic ranking and output generation, but manual edge-case evaluation was necessary to understand the system's real reliability.
