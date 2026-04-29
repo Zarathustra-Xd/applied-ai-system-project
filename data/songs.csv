@@ -1,19 +1,31 @@
-id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness
-1,Sunrise City,Neon Echo,pop,happy,0.82,118,0.84,0.79,0.18
-2,Midnight Coding,LoRoom,lofi,chill,0.42,78,0.56,0.62,0.71
-3,Storm Runner,Voltline,rock,intense,0.91,152,0.48,0.66,0.10
-4,Library Rain,Paper Lanterns,lofi,chill,0.35,72,0.60,0.58,0.86
-5,Gym Hero,Max Pulse,pop,intense,0.93,132,0.77,0.88,0.05
-6,Spacewalk Thoughts,Orbit Bloom,ambient,chill,0.28,60,0.65,0.41,0.92
-7,Coffee Shop Stories,Slow Stereo,jazz,relaxed,0.37,90,0.71,0.54,0.89
-8,Night Drive Loop,Neon Echo,synthwave,moody,0.75,110,0.49,0.73,0.22
-9,Focus Flow,LoRoom,lofi,focused,0.40,80,0.59,0.60,0.78
-10,Rooftop Lights,Indigo Parade,indie pop,happy,0.76,124,0.81,0.82,0.35
-11,Golden Hour,Maya Rivers,hip-hop,energetic,0.85,96,0.72,0.91,0.12
-12,Moonlit Sonata,Clara Voss,classical,peaceful,0.22,68,0.78,0.25,0.97
-13,Dirt Road Summer,Colt Rivers,country,nostalgic,0.55,104,0.74,0.70,0.65
-14,Iron Tide,Shatter Null,metal,aggressive,0.97,168,0.28,0.55,0.04
-15,Velvet Nights,Soleil Gray,rnb,romantic,0.60,85,0.88,0.76,0.43
-16,Neon Pulse,Flux Drive,edm,euphoric,0.95,140,0.68,0.95,0.03
-17,Empty Crossroads,Hank Dolby,blues,melancholic,0.33,76,0.32,0.44,0.82
-18,Island Breeze,Zion Roots,reggae,uplifting,0.63,88,0.85,0.78,0.55
+id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness,release_year,description
+1,Sunrise City,Neon Echo,pop,happy,0.82,118,0.84,0.79,0.18,2021,"Bright synth-pop with an uplifting hook that feels like morning light."
+2,Midnight Coding,LoRoom,lofi,chill,0.42,78,0.56,0.62,0.71,2020,"Soft beats and piano loops made for late-night focus."
+3,Storm Runner,Voltline,rock,intense,0.91,152,0.48,0.66,0.10,2019,"A driving rock anthem with urgent guitar and propulsive drums."
+4,Library Rain,Paper Lanterns,lofi,chill,0.35,72,0.60,0.58,0.86,2022,"A mellow, rainy-day track built around warm vinyl textures."
+5,Gym Hero,Max Pulse,pop,intense,0.93,132,0.77,0.88,0.05,2023,"A high-energy workout song with crisp percussion and bright melodies."
+6,Spacewalk Thoughts,Orbit Bloom,ambient,chill,0.28,60,0.65,0.41,0.92,2021,"Textured ambient pads create a calm, expansive sonic environment."
+7,Coffee Shop Stories,Slow Stereo,jazz,relaxed,0.37,90,0.71,0.54,0.89,2018,"A smoky jazz trio with brushed drums and mellow piano."
+8,Night Drive Loop,Neon Echo,synthwave,moody,0.75,110,0.49,0.73,0.22,2020,"Retro-futuristic synths that capture neon city highways at night."
+9,Focus Flow,LoRoom,lofi,focused,0.40,80,0.59,0.60,0.78,2021,"A study-friendly beat with subtle percussion and smooth keys."
+10,Rooftop Lights,Indigo Parade,indie pop,happy,0.76,124,0.81,0.82,0.35,2022,"An upbeat indie pop song with jangly guitars and bright choruses."
+11,Golden Hour,Maya Rivers,hip-hop,energetic,0.85,96,0.72,0.91,0.12,2023,"A confident rap track with polished production and catchy cadence."
+12,Moonlit Sonata,Clara Voss,classical,peaceful,0.22,68,0.78,0.25,0.97,2017,"A gentle piano piece that evokes quiet evenings by candlelight."
+13,Dirt Road Summer,Colt Rivers,country,nostalgic,0.55,104,0.74,0.70,0.65,2019,"A warm country ballad about small-town memories."
+14,Iron Tide,Shatter Null,metal,aggressive,0.97,168,0.28,0.55,0.04,2024,"Thunderous riffs and searing vocals built for adrenaline."
+15,Velvet Nights,Soleil Gray,rnb,romantic,0.60,85,0.88,0.76,0.43,2021,"Smooth R&B with lush harmonies and intimate lyricism."
+16,Neon Pulse,Flux Drive,edm,euphoric,0.95,140,0.68,0.95,0.03,2022,"A festival-ready dance track with euphoric build-and-drop moments."
+17,Empty Crossroads,Hank Dolby,blues,melancholic,0.33,76,0.32,0.44,0.82,2018,"A soulful blues song about longing on a lonely highway."
+18,Island Breeze,Zion Roots,reggae,uplifting,0.63,88,0.85,0.78,0.55,2020,"A sun-soaked reggae groove celebrating good vibes."
+19,Paper Planes,Azure Skies,folk,reflective,0.48,98,0.70,0.62,0.81,2021,"Acoustic storytelling with gentle melodies and thoughtful lyrics."
+20,Thunder Road,Valiant Run,punk,energetic,0.88,160,0.60,0.80,0.12,2023,"Fast-paced punk rock with raw vocals and frenetic power chords."
+21,Lucid Dreams,Opal Garden,dream pop,dreamy,0.57,112,0.76,0.68,0.40,2022,"Glassy vocals and hazy guitars that drift through a dreamscape."
+22,Heartbeat City,Atlas Pulse,house,euphoric,0.90,124,0.70,0.96,0.05,2024,"Pulsing house beats and warm synth stabs built for the dance floor."
+23,Silver Lullaby,Ella Moon,neo soul,soulful,0.50,88,0.82,0.63,0.72,2023,"Silky vocals and organic grooves that feel intimate and soothing."
+24,Ocean Eyes,Marina Vale,pop,romantic,0.68,105,0.79,0.77,0.28,2021,"A polished pop ballad with emotional lyrics and shimmering production."
+25,Temple Bells,Maya Zen,world,peaceful,0.30,72,0.65,0.40,0.91,2019,"An ambient blend of world instruments and tranquil textures."
+26,Golden Chains,Violet Soul,funk,groovy,0.82,106,0.81,0.89,0.22,2022,"A funky, bass-driven track made for movement and swagger."
+27,Midnight Sermon,Grace Halo,gospel,uplifting,0.65,92,0.88,0.69,0.76,2020,"A powerful gospel choir piece with hopeful, soaring vocals."
+28,Crimson Horizon,Solstice Drive,electro,moody,0.79,118,0.55,0.84,0.18,2023,"Dark electronic textures wrapped around a cinematic groove."
+29,Paper Trail,City Lights,hip-hop,confident,0.82,100,0.67,0.90,0.10,2022,"A sharp rap track with crisp production and assertive flow."
+30,Hazy Afternoon,Saffron Lane,indie pop,relaxed,0.58,96,0.74,0.75,0.38,2021,"A breezy indie tune about lazy summer afternoons."
